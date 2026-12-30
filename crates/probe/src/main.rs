@@ -57,6 +57,15 @@ fn arg(args: &[String], key: &str) -> Option<String> {
         .and_then(|i| args.get(i + 1))
         .cloned()
 }
+fn evidence_output_path(path: PathBuf) -> PathBuf {
+    if path.is_absolute() || path.starts_with("H0/evidence") {
+        path
+    } else {
+        PathBuf::from("H0/evidence")
+            .join(evidence::utc_date())
+            .join(path)
+    }
+}
 fn num(args: &[String], key: &str, default: u64) -> Result<u64, String> {
     match arg(args, key) {
         Some(v) => v.parse().map_err(|_| format!("valor inválido para {key}")),
@@ -193,7 +202,9 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
     let rate = num(a, "--rate", 48000)? as u32;
     let seconds = num(a, "--seconds", 10)?;
     let expected = seconds.saturating_mul(rate as u64);
-    let out = PathBuf::from(arg(a, "--out").unwrap_or_else(|| "take.wav".into()));
+    let out = evidence_output_path(PathBuf::from(
+        arg(a, "--out").unwrap_or_else(|| "take.wav".into()),
+    ));
     let dev = find_device(&name)?;
     let channels = match arg(a, "--channels") {
         Some(value) => value
@@ -396,6 +407,9 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
     }
 }
 fn write_wav(path: &Path, data: &[f32], rate: u32, ch: u16) -> Result<(), String> {
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+    }
     let bytes = (data.len() * 2) as u32;
     let mut f = fs::File::create(path).map_err(|e| e.to_string())?;
     f.write_all(b"RIFF")
@@ -447,7 +461,9 @@ fn midi_list(root: &Path) -> Result<(), String> {
 fn midi_listen(a: &[String], root: &Path) -> Result<(), String> {
     let name = arg(a, "--port").ok_or("falta --port")?;
     let seconds = num(a, "--seconds", 30)?;
-    let out = PathBuf::from(arg(a, "--out").unwrap_or_else(|| "events.ndjson".into()));
+    let out = evidence_output_path(PathBuf::from(
+        arg(a, "--out").unwrap_or_else(|| "events.ndjson".into()),
+    ));
     let input = midir::MidiInput::new("nexus-probe-listen").map_err(|e| e.to_string())?;
     let port = input
         .ports()
@@ -478,6 +494,9 @@ fn midi_listen(a: &[String], root: &Path) -> Result<(), String> {
         .map_err(|e| e.to_string())?;
     std::thread::sleep(Duration::from_secs(seconds));
     let lines = events.lock().unwrap().clone();
+    if let Some(parent) = out.parent() {
+        fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+    }
     fs::write(
         &out,
         lines.join("\n") + if lines.is_empty() { "" } else { "\n" },

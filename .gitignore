@@ -8,3 +8,5 @@ take.wav
 events.ndjson
 prueba.wav
 prueba.ndjson
+/H0/evidence/**/*.wav
+/H0/evidence/**/*.ndjson
