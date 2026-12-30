@@ -31,8 +31,16 @@ pub fn migrate(conn: &Connection) -> Result<()> {
 mod tests {
     use super::*;
     #[test]
-    fn opens_migrates_and_verifies_v1_schema() {
-        let conn = Connection::open_in_memory().unwrap();
+    fn opens_file_migrates_and_verifies_v1_schema() {
+        let stamp = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let path = std::env::temp_dir().join(format!(
+            "nexus-music-schema-{}-{stamp}.nmp",
+            std::process::id()
+        ));
+        let conn = open_and_migrate(&path).unwrap();
         migrate(&conn).unwrap();
         let version: String = conn
             .query_row("SELECT version FROM schema_version", [], |r| r.get(0))
@@ -56,5 +64,7 @@ mod tests {
                 .unwrap();
             assert_eq!(found, 1, "missing {table}");
         }
+        drop(conn);
+        std::fs::remove_file(path).unwrap();
     }
 }
