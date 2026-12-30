@@ -543,6 +543,16 @@ fn report(dir: PathBuf) -> Result<(), String> {
             .and_then(|x| x.as_u64())
             .unwrap_or_default()
     });
+    let records: Vec<_> = items
+        .iter()
+        .cloned()
+        .map(|mut item| {
+            if let Some(object) = item.as_object_mut() {
+                object.remove("sort_order");
+            }
+            item
+        })
+        .collect();
     let mut last = std::collections::BTreeMap::<String, serde_json::Value>::new();
     for mut item in items {
         if let Some(object) = item.as_object_mut() {
@@ -550,7 +560,7 @@ fn report(dir: PathBuf) -> Result<(), String> {
         }
         last.insert(item["command"].as_str().unwrap_or("").to_string(), item);
     }
-    let result = serde_json::json!({"evidence":last.into_values().collect::<Vec<_>>()});
+    let result = serde_json::json!({"latest_by_subcommand":last.into_values().collect::<Vec<_>>(),"records":records});
     emit_save(&dir, "report", None, "ok", &result)
 }
 fn walk(path: &Path) -> Vec<PathBuf> {
