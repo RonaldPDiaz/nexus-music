@@ -1,0 +1,223 @@
+{
+  "command": "audio list",
+  "data": [
+    {
+      "devices": [
+        {
+          "default_block_frames": null,
+          "input_channels": 0,
+          "input_rate_ranges_hz": [],
+          "name": "Virtual 5/6 (Minifuse 2)",
+          "output_channels": 2,
+          "output_rate_ranges_hz": [
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            }
+          ]
+        },
+        {
+          "default_block_frames": null,
+          "input_channels": 0,
+          "input_rate_ranges_hz": [],
+          "name": "Main 1/2 (Minifuse 2)",
+          "output_channels": 2,
+          "output_rate_ranges_hz": [
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            }
+          ]
+        },
+        {
+          "default_block_frames": null,
+          "input_channels": 0,
+          "input_rate_ranges_hz": [],
+          "name": "Virtual 7/8 (Minifuse 2)",
+          "output_channels": 2,
+          "output_rate_ranges_hz": [
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            }
+          ]
+        },
+        {
+          "default_block_frames": null,
+          "input_channels": 0,
+          "input_rate_ranges_hz": [],
+          "name": "Virtual 3/4 (Minifuse 2)",
+          "output_channels": 2,
+          "output_rate_ranges_hz": [
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            }
+          ]
+        },
+        {
+          "default_block_frames": null,
+          "input_channels": 2,
+          "input_rate_ranges_hz": [
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            }
+          ],
+          "name": "Input 1/2 (Minifuse 2)",
+          "output_channels": 0,
+          "output_rate_ranges_hz": []
+        },
+        {
+          "default_block_frames": null,
+          "input_channels": 2,
+          "input_rate_ranges_hz": [
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            }
+          ],
+          "name": "Mix 5/6 (Minifuse 2)",
+          "output_channels": 0,
+          "output_rate_ranges_hz": []
+        },
+        {
+          "default_block_frames": null,
+          "input_channels": 2,
+          "input_rate_ranges_hz": [
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            }
+          ],
+          "name": "Loopback Main 7/8 (Minifuse 2)",
+          "output_channels": 0,
+          "output_rate_ranges_hz": []
+        },
+        {
+          "default_block_frames": null,
+          "input_channels": 2,
+          "input_rate_ranges_hz": [
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            },
+            {
+              "max_hz": 48000,
+              "min_hz": 48000
+            }
+          ],
+          "name": "Mix 3/4 (Minifuse 2)",
+          "output_channels": 0,
+          "output_rate_ranges_hz": []
+        }
+      ],
+      "host": "Wasapi"
+    }
+  ],
+  "device": null,
+  "metadata": {
+    "cpal_version": "0.15.3",
+    "date_utc": "2026-12-30T01:20:31Z",
+    "executable_name": "nexus-probe.exe",
+    "executable_sha256": "no disponible",
+    "midir_version": "0.10.4",
+    "os": "windows",
+    "os_version": "Microsoft Windows [Versión 10.0.26200.10251]",
+    "repository_commit": "8322c3b2cbd1de62dc7ba77da80a2f2efac2d72e",
+    "rust_version": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "result": "ok"
+}

@@ -1,0 +1,33 @@
+{
+  "command": "midi list",
+  "data": [
+    {
+      "direction": "input",
+      "manufacturer": null,
+      "name": "MiniFuse 2 MIDI In"
+    },
+    {
+      "direction": "output",
+      "manufacturer": null,
+      "name": "Microsoft GS Wavetable Synth"
+    },
+    {
+      "direction": "output",
+      "manufacturer": null,
+      "name": "MiniFuse 2 MIDI Out"
+    }
+  ],
+  "device": null,
+  "metadata": {
+    "cpal_version": "0.15.3",
+    "date_utc": "2026-12-30T01:20:37Z",
+    "executable_name": "nexus-probe.exe",
+    "executable_sha256": "no disponible",
+    "midir_version": "0.10.4",
+    "os": "windows",
+    "os_version": "Microsoft Windows [Versión 10.0.26200.10251]",
+    "repository_commit": "8322c3b2cbd1de62dc7ba77da80a2f2efac2d72e",
+    "rust_version": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "result": "ok"
+}
