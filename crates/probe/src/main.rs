@@ -12,6 +12,11 @@ fn main() {
     if let Err(e) = run() {
         let args: Vec<String> = std::env::args().skip(1).collect();
         let command = args.iter().take(2).cloned().collect::<Vec<_>>().join(" ");
+        if (command == "latency run" && e.starts_with("La medición de retorno físico"))
+            || (command == "audio capture" && e.starts_with("captura con errores:"))
+        {
+            std::process::exit(2);
+        }
         let device = arg(&args, "--device").or_else(|| arg(&args, "--port"));
         let failure = serde_json::json!({"code":"PROBE_FAILED","message":e,"recoverable":true});
         let record = serde_json::json!({"metadata":evidence::metadata(),"command":command,"device":device,"result":"fallo","data":failure});
