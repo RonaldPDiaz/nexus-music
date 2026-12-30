@@ -344,8 +344,9 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
     #[derive(Serialize)]
     struct Capture {
         expected_frames: u64,
-        captured_frames: usize,
-        lost_frames: u64,
+        captured_frames: u64,
+        lost_frames: Option<u64>,
+        frame_loss_reason: Option<String>,
         sample_rate_hz: u32,
         channels: u16,
         started_monotonic_ns: u128,
@@ -355,8 +356,17 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
     }
     let result = Capture {
         expected_frames: expected,
-        captured_frames: frames,
-        lost_frames: expected.saturating_sub(frames as u64),
+        captured_frames: frames as u64,
+        lost_frames: if errors.is_empty() {
+            Some(expected.saturating_sub(frames as u64))
+        } else {
+            None
+        },
+        frame_loss_reason: if errors.is_empty() {
+            None
+        } else {
+            Some("El driver notificó un problema de búfer. No puede determinarse cuántos frames se perdieron.".into())
+        },
         sample_rate_hz: rate,
         channels,
         started_monotonic_ns: playback_requested
