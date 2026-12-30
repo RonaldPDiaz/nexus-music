@@ -1,0 +1,26 @@
+{
+  "command": "latency run",
+  "data": {
+    "block_frames": 256,
+    "impulses_per_run": 1000,
+    "measurements": null,
+    "reason": "La medición de retorno físico simultáneo requiere ruta de salida a referencia y entrada de monitorización, además del protocolo de 60 s de estabilización. Esta implementación no ha validado ese cableado ni captura duplex sincronizada, por lo que no publica cifras de latencia.",
+    "requested_rate_hz": 48000,
+    "runs": 1,
+    "seconds_per_run": 5,
+    "status": "pendiente"
+  },
+  "device": "Minifuse 2",
+  "metadata": {
+    "cpal_version": "0.18.2",
+    "date_utc": "2026-12-30T01:40:13Z",
+    "executable_name": "nexus-probe.exe",
+    "executable_sha256": "cf0115b9d6aadf1c94fa80877f76985626f289021bacfe530ff93b95b0076b23",
+    "midir_version": "0.11.2",
+    "os": "windows",
+    "os_version": "Microsoft Windows [Versión 10.0.26200.10251]",
+    "repository_commit": "b35c86be7bf91da89a90ba0d4c245a9c8b1e917f",
+    "rust_version": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "result": "pendiente"
+}

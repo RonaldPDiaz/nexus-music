@@ -1,0 +1,246 @@
+{
+  "command": "report",
+  "data": {
+    "latest_by_subcommand": [
+      {
+        "command": "audio capture",
+        "date": "2026-12-30T01:41:44Z",
+        "device": "Mix 5/6 (Minifuse 2)",
+        "path": "H0/evidence\\2026-12-30\\1798594904195330600-audio-capture.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "audio list",
+        "date": "2026-12-30T01:41:26Z",
+        "device": null,
+        "path": "H0/evidence\\2026-12-30\\1798594886073006500-audio-list.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "latency run",
+        "date": "2026-12-30T01:42:55Z",
+        "device": "Minifuse 2",
+        "path": "H0/evidence\\2026-12-30\\1798594975645807900-latency-run.json",
+        "reason": "La medición de retorno físico simultáneo requiere ruta de salida a referencia y entrada de monitorización, además del protocolo de 60 s de estabilización. Esta implementación no ha validado ese cableado ni captura duplex sincronizada, por lo que no publica cifras de latencia.",
+        "result": "pendiente"
+      },
+      {
+        "command": "midi list",
+        "date": "2026-12-30T01:41:28Z",
+        "device": null,
+        "path": "H0/evidence\\2026-12-30\\1798594888137107200-midi-list.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "midi listen",
+        "date": "2026-12-30T01:41:51Z",
+        "device": "MiniFuse 2 MIDI In",
+        "path": "H0/evidence\\2026-12-30\\1798594911358618000-midi-listen.json",
+        "reason": null,
+        "result": "ok"
+      }
+    ],
+    "records": [
+      {
+        "command": "audio capture",
+        "date": "2026-12-30T01:22:32Z",
+        "device": "Input 1/2 (Minifuse 2)",
+        "path": "H0/evidence\\2026-12-30\\1798593752-audio-capture.json",
+        "reason": "The requested stream configuration is not supported by the device.",
+        "result": "fallo"
+      },
+      {
+        "command": "midi listen",
+        "date": "2026-12-30T01:22:59Z",
+        "device": "MiniFuse 2 MIDI In",
+        "path": "H0/evidence\\2026-12-30\\1798593778-midi-listen.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "audio capture",
+        "date": "2026-12-30T01:26:22Z",
+        "device": "Mix 5/6 (Minifuse 2)",
+        "path": "H0/evidence\\2026-12-30\\1798593981-audio-capture.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "audio capture",
+        "date": "2026-12-30T01:27:16Z",
+        "device": "Input 1/2 (Minifuse 2)",
+        "path": "H0/evidence\\2026-12-30\\1798594036-audio-capture.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "audio list",
+        "date": "2026-12-30T01:31:10Z",
+        "device": null,
+        "path": "H0/evidence\\2026-12-30\\1798594270302738200-audio-list.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "midi list",
+        "date": "2026-12-30T01:31:12Z",
+        "device": null,
+        "path": "H0/evidence\\2026-12-30\\1798594272388676200-midi-list.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "audio list",
+        "date": "2026-12-30T01:35:38Z",
+        "device": null,
+        "path": "H0/evidence\\2026-12-30\\1798594538224246200-audio-list.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "midi list",
+        "date": "2026-12-30T01:35:40Z",
+        "device": null,
+        "path": "H0/evidence\\2026-12-30\\1798594540588994500-midi-list.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "audio capture",
+        "date": "2026-12-30T01:35:56Z",
+        "device": "Input 1/2 (Minifuse 2)",
+        "path": "H0/evidence\\2026-12-30\\1798594556569406500-audio-capture.json",
+        "reason": null,
+        "result": "fallo"
+      },
+      {
+        "command": "audio capture",
+        "date": "2026-12-30T01:35:57Z",
+        "device": "Input 1/2 (Minifuse 2)",
+        "path": "H0/evidence\\2026-12-30\\1798594557361697300-audio-capture.json",
+        "reason": "captura con errores: A buffer underrun or overrun occurred.",
+        "result": "fallo"
+      },
+      {
+        "command": "audio capture",
+        "date": "2026-12-30T01:37:10Z",
+        "device": "Input 1/2 (Minifuse 2)",
+        "path": "H0/evidence\\2026-12-30\\1798594630012550800-audio-capture.json",
+        "reason": null,
+        "result": "fallo"
+      },
+      {
+        "command": "audio capture",
+        "date": "2026-12-30T01:37:11Z",
+        "device": "Input 1/2 (Minifuse 2)",
+        "path": "H0/evidence\\2026-12-30\\1798594630818367200-audio-capture.json",
+        "reason": "captura con errores: A buffer underrun or overrun occurred.",
+        "result": "fallo"
+      },
+      {
+        "command": "audio capture",
+        "date": "2026-12-30T01:37:35Z",
+        "device": "Mix 5/6 (Minifuse 2)",
+        "path": "H0/evidence\\2026-12-30\\1798594655598445800-audio-capture.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "audio capture",
+        "date": "2026-12-30T01:39:55Z",
+        "device": "Mix 5/6 (Minifuse 2)",
+        "path": "H0/evidence\\2026-12-30\\1798594794922419100-audio-capture.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "midi listen",
+        "date": "2026-12-30T01:40:07Z",
+        "device": "MiniFuse 2 MIDI In",
+        "path": "H0/evidence\\2026-12-30\\1798594807251306300-midi-listen.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "latency run",
+        "date": "2026-12-30T01:40:13Z",
+        "device": "Minifuse 2",
+        "path": "H0/evidence\\2026-12-30\\1798594813086573600-latency-run.json",
+        "reason": "La medición de retorno físico simultáneo requiere ruta de salida a referencia y entrada de monitorización, además del protocolo de 60 s de estabilización. Esta implementación no ha validado ese cableado ni captura duplex sincronizada, por lo que no publica cifras de latencia.",
+        "result": "pendiente"
+      },
+      {
+        "command": "latency run",
+        "date": "2026-12-30T01:40:14Z",
+        "device": "Minifuse 2",
+        "path": "H0/evidence\\2026-12-30\\1798594813922624400-latency-run.json",
+        "reason": "La medición de retorno físico simultáneo requiere ruta de salida a referencia y entrada de monitorización, además del protocolo de 60 s de estabilización. Esta implementación no ha validado ese cableado ni captura duplex sincronizada, por lo que no publica cifras de latencia.",
+        "result": "fallo"
+      },
+      {
+        "command": "audio list",
+        "date": "2026-12-30T01:41:26Z",
+        "device": null,
+        "path": "H0/evidence\\2026-12-30\\1798594886073006500-audio-list.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "midi list",
+        "date": "2026-12-30T01:41:28Z",
+        "device": null,
+        "path": "H0/evidence\\2026-12-30\\1798594888137107200-midi-list.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "audio capture",
+        "date": "2026-12-30T01:41:44Z",
+        "device": "Mix 5/6 (Minifuse 2)",
+        "path": "H0/evidence\\2026-12-30\\1798594904195330600-audio-capture.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "midi listen",
+        "date": "2026-12-30T01:41:51Z",
+        "device": "MiniFuse 2 MIDI In",
+        "path": "H0/evidence\\2026-12-30\\1798594911358618000-midi-listen.json",
+        "reason": null,
+        "result": "ok"
+      },
+      {
+        "command": "latency run",
+        "date": "2026-12-30T01:41:57Z",
+        "device": "Minifuse 2",
+        "path": "H0/evidence\\2026-12-30\\1798594917360659100-latency-run.json",
+        "reason": "La medición de retorno físico simultáneo requiere ruta de salida a referencia y entrada de monitorización, además del protocolo de 60 s de estabilización. Esta implementación no ha validado ese cableado ni captura duplex sincronizada, por lo que no publica cifras de latencia.",
+        "result": "pendiente"
+      },
+      {
+        "command": "latency run",
+        "date": "2026-12-30T01:42:55Z",
+        "device": "Minifuse 2",
+        "path": "H0/evidence\\2026-12-30\\1798594975645807900-latency-run.json",
+        "reason": "La medición de retorno físico simultáneo requiere ruta de salida a referencia y entrada de monitorización, además del protocolo de 60 s de estabilización. Esta implementación no ha validado ese cableado ni captura duplex sincronizada, por lo que no publica cifras de latencia.",
+        "result": "pendiente"
+      }
+    ]
+  },
+  "device": null,
+  "metadata": {
+    "cpal_version": "0.18.2",
+    "date_utc": "2026-12-30T01:44:34Z",
+    "executable_name": "nexus-probe.exe",
+    "executable_sha256": "83c9f57fb545cc86f912c0275932d81714b94a2f1e3f0edfdd402cbff965bfc7",
+    "midir_version": "0.11.2",
+    "os": "windows",
+    "os_version": "Microsoft Windows [Versión 10.0.26200.10251]",
+    "repository_commit": "9735b4253062efe17acb0843682be73b93eea4bc",
+    "rust_version": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "result": "ok"
+}

@@ -1,0 +1,28 @@
+{
+  "command": "audio capture",
+  "data": {
+    "captured_frames": 480000,
+    "channels": 2,
+    "ended_monotonic_ns": 13682998300,
+    "errors": [],
+    "expected_frames": 480000,
+    "frame_loss_reason": null,
+    "lost_frames": 0,
+    "sample_rate_hz": 48000,
+    "started_monotonic_ns": 3675275900,
+    "wav": "prueba.wav"
+  },
+  "device": "Mix 5/6 (Minifuse 2)",
+  "metadata": {
+    "cpal_version": "0.18.2",
+    "date_utc": "2026-12-30T01:41:44Z",
+    "executable_name": "nexus-probe.exe",
+    "executable_sha256": "fbcd9e8435e18a4067f4211495385f49e6cc86a1b8e022ebdb89b646d51d28f5",
+    "midir_version": "0.11.2",
+    "os": "windows",
+    "os_version": "Microsoft Windows [Versión 10.0.26200.10251]",
+    "repository_commit": "eb3302eeda581e462f25bc7ffb8c42e0cf0607b5",
+    "rust_version": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "result": "ok"
+}

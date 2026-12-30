@@ -1,0 +1,29 @@
+{
+  "command": "audio capture",
+  "data": {
+    "captured_frames": 480000,
+    "channels": 2,
+    "ended_monotonic_ns": 13628024600,
+    "errors": [
+      "A buffer underrun or overrun occurred."
+    ],
+    "expected_frames": 480000,
+    "lost_frames": 0,
+    "sample_rate_hz": 48000,
+    "started_monotonic_ns": 3625740800,
+    "wav": "prueba.wav"
+  },
+  "device": "Input 1/2 (Minifuse 2)",
+  "metadata": {
+    "cpal_version": "0.18.2",
+    "date_utc": "2026-12-30T01:37:10Z",
+    "executable_name": "nexus-probe.exe",
+    "executable_sha256": "50830ea85f6db2b723a7d2c32d3a9152052a1e46e42552177e5c3e3baff9ff36",
+    "midir_version": "0.11.2",
+    "os": "windows",
+    "os_version": "Microsoft Windows [Versión 10.0.26200.10251]",
+    "repository_commit": "d1bee1dce75e0819314dd8d5c7955f31d128cde0",
+    "rust_version": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "result": "fallo"
+}
