@@ -187,6 +187,7 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
     let name = arg(a, "--device").ok_or("falta --device")?;
     let rate = num(a, "--rate", 48000)? as u32;
     let seconds = num(a, "--seconds", 10)?;
+    let expected = seconds.saturating_mul(rate as u64);
     let out = PathBuf::from(arg(a, "--out").unwrap_or_else(|| "take.wav".into()));
     let dev = find_device(&name)?;
     let channels = match arg(a, "--channels") {
@@ -218,7 +219,10 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
         buffer_size: cpal::BufferSize::Default,
     };
     let fmt = supported.sample_format();
-    let samples = Arc::new(Mutex::new(Vec::<f32>::new()));
+    let reserve_samples = (expected as usize)
+        .saturating_mul(channels as usize)
+        .saturating_add(4096 * channels as usize);
+    let samples = Arc::new(Mutex::new(Vec::<f32>::with_capacity(reserve_samples)));
     let errs = Arc::new(Mutex::new(Vec::<String>::new()));
     let s = samples.clone();
     let er = errs.clone();
@@ -333,7 +337,6 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
     drop(stream);
     let ended = Instant::now();
     let mut data = samples.lock().unwrap().clone();
-    let expected = seconds * rate as u64;
     data.truncate(expected as usize * channels as usize);
     let frames = data.len() / channels as usize;
     write_wav(&out, &data, rate, channels)?;
