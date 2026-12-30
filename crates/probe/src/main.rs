@@ -544,7 +544,10 @@ fn report(dir: PathBuf) -> Result<(), String> {
             .unwrap_or_default()
     });
     let mut last = std::collections::BTreeMap::<String, serde_json::Value>::new();
-    for item in items {
+    for mut item in items {
+        if let Some(object) = item.as_object_mut() {
+            object.remove("sort_order");
+        }
         last.insert(item["command"].as_str().unwrap_or("").to_string(), item);
     }
     let result = serde_json::json!({"evidence":last.into_values().collect::<Vec<_>>()});
