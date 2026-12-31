@@ -1,12 +1,5 @@
-/target/
-/node_modules/
-/dist/
-/src-tauri/target/
-/src-tauri/gen/
-*.nmp
-take.wav
-events.ndjson
-prueba.wav
-prueba.ndjson
-/H0/evidence/**/*.wav
-/H0/evidence/**/*.ndjson
+target/
+node_modules/
+dist/
+H0/evidence/**/*.wav
+H0/evidence/**/*.ndjson

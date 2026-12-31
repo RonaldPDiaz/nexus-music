@@ -32,6 +32,8 @@ The latency command deliberately reports `pendiente` and exits with an error unt
 
 `report` summarizes the latest stored evidence per command. `project-store` exposes `open_and_migrate(path)` and runs a schema verification smoke test.
 
+The React H0 panel invokes the read-only Tauri command `read_h0_diagnostics`. It searches the workspace for `H0/evidence`, parses local JSON records on a blocking worker, and returns the latest audio/MIDI lists plus capture and latency states. The refresh action performs only this local read. It does not run `nexus-probe`, open a device, or change the selected UI mode outside the frontend state.
+
 ## Build and tests
 
 ```powershell
