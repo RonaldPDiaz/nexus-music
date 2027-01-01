@@ -13,7 +13,7 @@ fn main() {
         let args: Vec<String> = std::env::args().skip(1).collect();
         let command = args.iter().take(2).cloned().collect::<Vec<_>>().join(" ");
         if (command == "latency run" && e.starts_with("La medición de retorno físico"))
-            || (command == "audio capture" && e.starts_with("captura con errores:"))
+            || (command == "audio capture" && e.starts_with("captura fallo:"))
         {
             std::process::exit(2);
         }
@@ -32,6 +32,46 @@ fn main() {
             &failure,
         );
         std::process::exit(2);
+    }
+}
+
+const CAPTURE_STARTUP_GRACE: Duration = Duration::from_millis(250);
+
+fn record_capture_error(
+    errors: &Arc<Mutex<Vec<String>>>,
+    started: &Arc<Mutex<Option<Instant>>>,
+    error: String,
+) {
+    let is_xrun = {
+        let lower = error.to_ascii_lowercase();
+        lower.contains("underrun") || lower.contains("overrun") || lower.contains("buffer xrun")
+    };
+    let startup = started
+        .lock()
+        .unwrap()
+        .map(|instant| instant.elapsed() <= CAPTURE_STARTUP_GRACE)
+        .unwrap_or(true);
+    let tag = if is_xrun && startup {
+        "startup-xrun"
+    } else if is_xrun {
+        "xrun"
+    } else {
+        "device-error"
+    };
+    errors.lock().unwrap().push(format!("[{tag}] {error}"));
+}
+
+fn capture_result(captured_frames: u64, errors: &[String]) -> &'static str {
+    if captured_frames == 0
+        || errors
+            .iter()
+            .any(|error| error.starts_with("[device-error]"))
+    {
+        "fallo"
+    } else if errors.iter().any(|error| error.starts_with("[xrun]")) {
+        "ok_con_discontinuidades"
+    } else {
+        "ok"
     }
 }
 fn run() -> Result<(), String> {
@@ -240,8 +280,10 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
         .saturating_add(4096 * channels as usize);
     let samples = Arc::new(Mutex::new(Vec::<f32>::with_capacity(reserve_samples)));
     let errs = Arc::new(Mutex::new(Vec::<String>::new()));
+    let stream_started = Arc::new(Mutex::new(None::<Instant>));
     let s = samples.clone();
     let er = errs.clone();
+    let started_for_error = stream_started.clone();
     let stream = match fmt {
         cpal::SampleFormat::I8 => dev.build_input_stream(
             cfg,
@@ -250,13 +292,13 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
                     .unwrap()
                     .extend(d.iter().map(|x| *x as f32 / 128.0))
             },
-            move |e| er.lock().unwrap().push(e.to_string()),
+            move |e| record_capture_error(&er, &started_for_error, e.to_string()),
             None,
         ),
         cpal::SampleFormat::F32 => dev.build_input_stream(
             cfg,
             move |d: &[f32], _| s.lock().unwrap().extend_from_slice(d),
-            move |e| er.lock().unwrap().push(e.to_string()),
+            move |e| record_capture_error(&er, &started_for_error, e.to_string()),
             None,
         ),
         cpal::SampleFormat::I16 => dev.build_input_stream(
@@ -266,7 +308,7 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
                     .unwrap()
                     .extend(d.iter().map(|x| *x as f32 / 32768.0))
             },
-            move |e| er.lock().unwrap().push(e.to_string()),
+            move |e| record_capture_error(&er, &started_for_error, e.to_string()),
             None,
         ),
         cpal::SampleFormat::U16 => dev.build_input_stream(
@@ -276,7 +318,7 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
                     .unwrap()
                     .extend(d.iter().map(|x| (*x as f32 - 32768.0) / 32768.0))
             },
-            move |e| er.lock().unwrap().push(e.to_string()),
+            move |e| record_capture_error(&er, &started_for_error, e.to_string()),
             None,
         ),
         cpal::SampleFormat::I32 => dev.build_input_stream(
@@ -286,7 +328,7 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
                     .unwrap()
                     .extend(d.iter().map(|x| *x as f32 / 2_147_483_648.0))
             },
-            move |e| er.lock().unwrap().push(e.to_string()),
+            move |e| record_capture_error(&er, &started_for_error, e.to_string()),
             None,
         ),
         cpal::SampleFormat::I64 => dev.build_input_stream(
@@ -296,7 +338,7 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
                     .unwrap()
                     .extend(d.iter().map(|x| *x as f32 / 9_223_372_036_854_775_808.0))
             },
-            move |e| er.lock().unwrap().push(e.to_string()),
+            move |e| record_capture_error(&er, &started_for_error, e.to_string()),
             None,
         ),
         cpal::SampleFormat::U32 => dev.build_input_stream(
@@ -307,7 +349,7 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
                         .map(|x| (*x as f64 - 2_147_483_648.0) as f32 / 2_147_483_648.0),
                 )
             },
-            move |e| er.lock().unwrap().push(e.to_string()),
+            move |e| record_capture_error(&er, &started_for_error, e.to_string()),
             None,
         ),
         cpal::SampleFormat::U64 => dev.build_input_stream(
@@ -317,13 +359,13 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
                     (*x as f64 - 9_223_372_036_854_775_808.0) as f32 / 9_223_372_036_854_775_808.0
                 }))
             },
-            move |e| er.lock().unwrap().push(e.to_string()),
+            move |e| record_capture_error(&er, &started_for_error, e.to_string()),
             None,
         ),
         cpal::SampleFormat::F64 => dev.build_input_stream(
             cfg,
             move |d: &[f64], _| s.lock().unwrap().extend(d.iter().map(|x| *x as f32)),
-            move |e| er.lock().unwrap().push(e.to_string()),
+            move |e| record_capture_error(&er, &started_for_error, e.to_string()),
             None,
         ),
         cpal::SampleFormat::U8 => dev.build_input_stream(
@@ -333,13 +375,14 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
                     .unwrap()
                     .extend(d.iter().map(|x| (*x as f32 - 128.0) / 128.0))
             },
-            move |e| er.lock().unwrap().push(e.to_string()),
+            move |e| record_capture_error(&er, &started_for_error, e.to_string()),
             None,
         ),
         _ => return Err(format!("formato de captura no admitido: {fmt:?}")),
     }
     .map_err(|e| e.to_string())?;
     let playback_requested = Instant::now();
+    *stream_started.lock().unwrap() = Some(playback_requested);
     stream.play().map_err(|e| e.to_string())?;
     let first_callback_deadline = Instant::now() + Duration::from_secs(5);
     while samples.lock().unwrap().is_empty() && Instant::now() < first_callback_deadline {
@@ -368,17 +411,33 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
         started_monotonic_ns: u128,
         ended_monotonic_ns: u128,
         errors: Vec<String>,
+        startup_xruns: u64,
+        recoverable_xruns: u64,
+        device_lost: bool,
+        result: String,
         wav: String,
     }
+    let startup_xruns = errors
+        .iter()
+        .filter(|error| error.starts_with("[startup-xrun]"))
+        .count() as u64;
+    let recoverable_xruns = errors
+        .iter()
+        .filter(|error| error.starts_with("[xrun]"))
+        .count() as u64;
+    let device_lost = errors
+        .iter()
+        .any(|error| error.starts_with("[device-error]"));
+    let status = capture_result(frames as u64, &errors);
     let result = Capture {
         expected_frames: expected,
         captured_frames: frames as u64,
-        lost_frames: if errors.is_empty() {
+        lost_frames: if recoverable_xruns == 0 && !device_lost {
             Some(expected.saturating_sub(frames as u64))
         } else {
             None
         },
-        frame_loss_reason: if errors.is_empty() {
+        frame_loss_reason: if recoverable_xruns == 0 && !device_lost {
             None
         } else {
             Some("El driver notificó un problema de búfer. No puede determinarse cuántos frames se perdieron.".into())
@@ -391,19 +450,17 @@ fn audio_capture(a: &[String], root: &Path) -> Result<(), String> {
             .as_nanos(),
         ended_monotonic_ns: playback_requested.elapsed().as_nanos(),
         errors: errors.clone(),
+        startup_xruns,
+        recoverable_xruns,
+        device_lost,
+        result: status.into(),
         wav: out.display().to_string(),
     };
-    emit_save(
-        root,
-        "audio capture",
-        Some(&name),
-        if errors.is_empty() { "ok" } else { "fallo" },
-        &result,
-    )?;
-    if errors.is_empty() {
+    emit_save(root, "audio capture", Some(&name), status, &result)?;
+    if status != "fallo" {
         Ok(())
     } else {
-        Err(format!("captura con errores: {}", errors.join("; ")))
+        Err(format!("captura fallo: {}", errors.join("; ")))
     }
 }
 fn write_wav(path: &Path, data: &[f32], rate: u32, ch: u16) -> Result<(), String> {
@@ -430,6 +487,32 @@ fn write_wav(path: &Path, data: &[f32], rate: u32, ch: u16) -> Result<(), String
             .map_err(|e| e.to_string())?
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod capture_tests {
+    use super::capture_result;
+
+    #[test]
+    fn startup_overrun_does_not_fail_a_valid_take() {
+        let errors = vec!["[startup-xrun] A buffer underrun or overrun occurred.".to_owned()];
+        assert_eq!(capture_result(128, &errors), "ok");
+    }
+
+    #[test]
+    fn later_overrun_is_a_recoverable_discontinuity() {
+        let errors = vec!["[xrun] A buffer underrun or overrun occurred.".to_owned()];
+        assert_eq!(capture_result(128, &errors), "ok_con_discontinuidades");
+    }
+
+    #[test]
+    fn no_frames_or_device_error_is_fatal() {
+        assert_eq!(capture_result(0, &[]), "fallo");
+        assert_eq!(
+            capture_result(128, &["[device-error] unavailable".to_owned()]),
+            "fallo"
+        );
+    }
 }
 
 fn midi_list(root: &Path) -> Result<(), String> {

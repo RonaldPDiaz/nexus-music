@@ -1,0 +1,9 @@
+[package]
+name = "audio-engine"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+cpal.workspace = true
+contracts = { path = "../contracts" }
+serde.workspace = true

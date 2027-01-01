@@ -1,14 +1,16 @@
-# NEXUS MUSIC · Sprint 0
+# NEXUS MUSIC · F0 individual
 
-This workspace implements the H0 viability accelerator. Rust owns the probe CLI, shared serializable contracts and the first SQLite `.nmp` schema. `src-tauri` is an empty native window scaffold, and `src` contains only a TypeScript placeholder. No studio engine, real-time graph, IPC, sampler, mixer, synthesizer or plugin host is included.
+This workspace retains the H0 viability tools and implements the individual F0 slice. Rust owns the CPAL/WASAPI audio callback, sample clock, MIDI input translation, WAV writer and SQLite `.nmp` persistence. The Tauri shell exposes transport, capture, project and runtime-status commands. The UI remains a compact diagnostics/F0 surface.
 
 ## Workspace
 
-- `crates/contracts` contains data-only Rust contracts.
-- `crates/project-store` creates and verifies the SQLite schema v1.0.
+- `crates/contracts` contains shared data contracts and the bounded SPSC queue.
+- `crates/audio-engine` contains 48 kHz stereo output, 256-frame callback processing, a basic synth/metronome, and asynchronous WAV capture.
+- `crates/midi-engine` connects supported MIDI inputs and anchors translated channel events to the audio sample clock.
+- `crates/project-store` migrates, saves and reopens minimal SQLite `.nmp` sessions.
 - `crates/evidence` writes dated evidence records with build and machine metadata.
 - `crates/probe` builds `nexus-probe`.
-- `src-tauri` is the empty Tauri shell.
+- `src-tauri` provides the native IPC surface and H0 evidence reader.
 - `typescript/contracts` contains the matching strict TypeScript definitions.
 - `H0/evidence` documents the runtime evidence layout. Probe runs create dated files there.
 - `docs/adr` records Sprint 0 decisions.
@@ -32,18 +34,29 @@ The latency command deliberately reports `pendiente` and exits with an error unt
 
 `report` summarizes the latest stored evidence per command. `project-store` exposes `open_and_migrate(path)` and runs a schema verification smoke test.
 
-The React H0 panel invokes the read-only Tauri command `read_h0_diagnostics`. It searches the workspace for `H0/evidence`, parses local JSON records on a blocking worker, and returns the latest audio/MIDI lists plus capture and latency states. The refresh action performs only this local read. It does not run `nexus-probe`, open a device, or change the selected UI mode outside the frontend state.
+The H0 panel invokes the read-only Tauri command `read_h0_diagnostics`. The F0 section opens the MiniFuse 2 output and Input 1/2, sends Play/Pause/Stop/BPM/loop and MIDI-profile commands, and shows sample-clock and MIDI counters from the native runtime. Capture WAV data is written on a worker thread. Project paths are explicit `.nmp` SQLite files. CPU and round-trip latency remain unavailable until genuinely measured.
+
+## F0 hardware smoke test
+
+Run the app from the repository root. This path does not run `nexus-probe` or write under `H0/evidence`.
+
+```powershell
+npm run tauri -- dev
+```
+
+In the shell, select **Abrir MiniFuse / Audio**, confirm the active output, then press **Play** and check that the native sample counter advances. Set a MIDI profile and play each connected MPC Studio, MPK Mini 3 and Launchkey MK3. Confirm the connected-port, received-event and dropped-event counters. Enter a WAV path such as `recordings/take-01.wav`, press **Grabar toma**, speak into MiniFuse Input 1/2, then press **Detener y cerrar WAV**. Enter an `.nmp` path such as `session.nmp`, save, reopen it and confirm its track, clip and take counts.
+
+Use headphones or a low monitor level for the metronome and MIDI test tone. The output target is MiniFuse 2 only. WAV capture uses 48 kHz stereo PCM16. A nonzero dropped-sample count or callback error marks the take with a discontinuity.
 
 ## Build and tests
 
 ```powershell
 cargo build --workspace
 cargo test --workspace
-npm install
-npm run typecheck
-npm run tauri -- dev
+cargo fmt --all -- --check
+npm run build
 ```
 
-The Tauri shell requires the Windows Rust target, WebView2 and the platform build prerequisites. H0 cannot be closed from synthetic CI evidence. Run the listed hardware probes on the target Windows machine, use a real input port for MIDI listening, and verify a physical return path before a future latency implementation is considered valid.
+The Tauri shell requires the Windows Rust target, WebView2 and the platform build prerequisites. F0 unit tests cover the sample clock, bounded SPSC, MIDI translation, deterministic offline rendering, WAV encoding and project round-trip. They do not certify hardware stability or latency. The H0 probe commands above intentionally write evidence and are separate from the F0 smoke test.
 
 See `docs/NEXUS_MUSIC_Arquitectura.md` (review 1.2), `docs/CONTEXTO_EQUIPOS.md`, and the decisions in `docs/adr/`.

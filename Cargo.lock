@@ -139,6 +139,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0"
 
 [[package]]
+name = "audio-engine"
+version = "0.1.0"
+dependencies = [
+ "contracts",
+ "cpal",
+ "serde",
+]
+
+[[package]]
 name = "autocfg"
 version = "1.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1877,6 +1886,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "midi-engine"
+version = "0.1.0"
+dependencies = [
+ "contracts",
+ "midir",
+]
+
+[[package]]
 name = "midir"
 version = "0.11.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1997,6 +2014,10 @@ checksum = "650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086"
 name = "nexus-music-shell"
 version = "0.1.0"
 dependencies = [
+ "audio-engine",
+ "contracts",
+ "midi-engine",
+ "project-store",
  "serde",
  "serde_json",
  "tauri",
@@ -2525,6 +2546,7 @@ name = "project-store"
 version = "0.1.0"
 dependencies = [
  "rusqlite",
+ "serde",
 ]
 
 [[package]]
