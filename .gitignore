@@ -3,3 +3,5 @@ node_modules/
 dist/
 H0/evidence/**/*.wav
 H0/evidence/**/*.ndjson
+
+src-tauri/gen/
