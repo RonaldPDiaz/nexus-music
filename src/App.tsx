@@ -21,9 +21,9 @@ const emptySnapshot: DiagnosticSnapshot = {
 };
 
 const inventory = [
-  { name: "MPC Studio 2", family: "AKAI", pattern: /mpc\s*studio\s*2/i },
+  { name: "MPC Studio 2", family: "AKAI", pattern: /mpc\s*studio(?:\s*2)?/i },
   { name: "MPK Mini", family: "AKAI", pattern: /mpk\s*mini/i },
-  { name: "Launchkey 49", family: "NOVATION", pattern: /launchkey\s*49/i },
+  { name: "Launchkey 49", family: "NOVATION", pattern: /launchkey\s*49|lkmk3\s*midi/i },
   { name: "Micrófono", family: "AUDIO IN", pattern: /microphone|micrófono|\bmic\b/i },
   { name: "MiniFuse 2", family: "INTERFAZ", pattern: /minifuse\s*2/i },
 ];
@@ -129,6 +129,7 @@ export default function App() {
             </li>;
           })}
         </ul>
+        <p className="footnote">Launchkey MK3 se reporta por driver como LKMK3 MIDI.</p>
         <p className="footnote">El micrófono requiere un nombre de entrada identificable en la evidencia para marcarse como detectado.</p>
       </section>
 

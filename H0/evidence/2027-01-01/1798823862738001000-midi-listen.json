@@ -1,0 +1,20 @@
+{
+  "command": "midi listen",
+  "data": {
+    "events": 1506,
+    "path": "H0/evidence\\2027-01-01\\midi-launchkey.ndjson"
+  },
+  "device": "LKMK3 MIDI",
+  "metadata": {
+    "cpal_version": "0.18.2",
+    "date_utc": "2027-01-01T17:17:42Z",
+    "executable_name": "nexus-probe.exe",
+    "executable_sha256": "aa59e370c0be866c3eff12ff9585c04aeac3987e2154992130400339258b1b9c",
+    "midir_version": "0.11.2",
+    "os": "windows",
+    "os_version": "Microsoft Windows [Versi�n 10.0.26200.10251]",
+    "repository_commit": "6c2b08e325234ece10b606aac6eeca35b954f057",
+    "rust_version": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "result": "ok"
+}
