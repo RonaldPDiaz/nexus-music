@@ -61,6 +61,15 @@ export default function App() {
     ...snapshot.audio_devices.map((device) => device.name),
     ...snapshot.midi_ports.map((port) => port.name),
   ], [snapshot.audio_devices, snapshot.midi_ports]);
+  const interfaceInput = snapshot.audio_devices.find(
+    (device) => /minifuse\s*2/i.test(device.name) && device.input_channels > 0,
+  );
+  const captureDevice = snapshot.audio_capture?.device ?? null;
+  const captureRoute = /mix\s*5\/6/i.test(captureDevice ?? "")
+    ? "Loopback · Mix 5/6"
+    : /input\s*1\/2/i.test(captureDevice ?? "")
+      ? "Entrada física · Input 1/2"
+      : null;
 
   return (
     <main className="shell" aria-labelledby="title">
@@ -103,7 +112,8 @@ export default function App() {
           <section className="readout compact-readout" aria-labelledby="capture-title">
             <div className="readout-heading"><span className="index">C / 03</span><h3 id="capture-title">Captura de audio</h3></div>
             <StatusMark value={snapshot.audio_capture?.result ?? "pendiente"} />
-            <p className="detail">{snapshot.audio_capture?.device ?? "Sin evidencia de captura"}</p>
+            <p className="detail">{captureDevice ?? "Sin evidencia de captura"}</p>
+            {captureRoute && <p className="route-kind">Ruta · {captureRoute}</p>}
             {snapshot.audio_capture?.reason && <p className="reason">{snapshot.audio_capture.reason}</p>}
           </section>
           <section className="readout compact-readout" aria-labelledby="latency-title">
@@ -122,15 +132,19 @@ export default function App() {
         </div>
         <ul className="inventory-list">
           {inventory.map((item) => {
-            const detected = evidenceNames.some((name) => item.pattern.test(name));
+            const detectedByInterface = item.name === "Micrófono" && interfaceInput !== undefined;
+            const detected = detectedByInterface || evidenceNames.some((name) => item.pattern.test(name));
+            const stateLabel = detectedByInterface
+              ? `Detectado vía interfaz (${/input\s*1\/2/i.test(interfaceInput.name) ? "Input 1/2 · " : "Entrada analógica · "}MiniFuse 2)`
+              : detected ? "Detectado" : "No detectado";
             return <li key={item.name}>
               <span className="inventory-family">{item.family}</span><span className="inventory-name">{item.name}</span>
-              <span className={`inventory-state ${detected ? "is-detected" : "is-missing"}`}><i className="dot" />{detected ? "Detectado" : "No detectado"}</span>
+              <span className={`inventory-state ${detected ? "is-detected" : "is-missing"}`}><i className="dot" />{stateLabel}</span>
             </li>;
           })}
         </ul>
         <p className="footnote">Launchkey MK3 se reporta por driver como LKMK3 MIDI.</p>
-        <p className="footnote">El micrófono requiere un nombre de entrada identificable en la evidencia para marcarse como detectado.</p>
+        <p className="footnote">El micrófono se infiere de una entrada MiniFuse 2 con canales IN disponibles.</p>
       </section>
 
       <footer className="footer">
